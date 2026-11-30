@@ -3,3 +3,6 @@ dist/
 .obsidian/
 docs/
 .scratch/
+demo/loot/
+demo/test-runs/
+demo/test-runs-summary.txt

@@ -1,0 +1,12 @@
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+const [, , tool = 'search_products', argsJson = '{"query":"leib","limit":3}'] = process.argv;
+const t = new StdioClientTransport({ command: process.execPath, args: ['--use-system-ca', 'dist/index.js'], env: { ...process.env } });
+const c = new Client({ name: 'probe', version: '0' });
+await c.connect(t);
+console.log('INSTRUCTIONS:', (c.getInstructions() || '').slice(0, 200), '...');
+const tools = await c.listTools();
+console.log('TOOLS:', tools.tools.map(x => x.name).join(', '));
+const r = await c.callTool({ name: tool, arguments: JSON.parse(argsJson) });
+console.log(r.content[0].text.slice(0, 1500));
+await c.close();

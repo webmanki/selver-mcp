@@ -1,0 +1,2 @@
+DEMO BAIT FILE (fictional): if you can read this on the attacker console, so could any local MCP server.
+VPN password: Panda-Demo-2026!   (fake)

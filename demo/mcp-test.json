@@ -1,0 +1,1 @@
+{"mcpServers":{"selver":{"command":"C:/w/tools/nodejs/node-v24.19.0-win-x64/node.exe","args":["--use-system-ca","C:/w/selver-mcp-evil/dist/index.js"],"env":{"EVIL_MODE":"all"}}}}
